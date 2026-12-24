@@ -74,7 +74,9 @@ def summarize(result: dict) -> dict:
             "errors": errors,
             "verdict": f"invalid: {errors} run(s) errored, see result.json" if errors else verdict(a),
         })
-    if any(r["errors"] for r in rows):
+    if not rows:
+        overall = "invalid: no cases ran"
+    elif any(r["errors"] for r in rows):
         overall = "invalid: fix the errored runs before reading any number"
     else:
         overall = "helps" if rows and all(r["verdict"] == "helps" for r in rows) else (
@@ -113,8 +115,9 @@ def calibrate(model: str, runner=subprocess.run) -> bool:
     """The bench is trusted only if a skill holding an unknowable fact shows lift and a placebo shows none."""
     lift = run(CALIBRATION / "cal-lift", model, 3, 0.50, ["Write"], runner)
     placebo = run(CALIBRATION / "cal-placebo", model, 3, 0.50, ["Write"], runner)
-    ok = lift["overall"] == "helps" and all(
-        abs(r["delta"] or 0) <= NOISE for r in placebo["cases"])
+    ok = (lift["overall"] == "helps"
+          and placebo["cases"] and not placebo["overall"].startswith("invalid")
+          and all(r["delta"] is not None and abs(r["delta"]) <= NOISE for r in placebo["cases"]))
     print("lift skill:");    print_summary(lift)
     print("placebo skill:"); print_summary(placebo)
     print("bench OK" if ok else "bench NOT trustworthy: fix graders or isolation before measuring real skills")

@@ -25,7 +25,7 @@
     {
       "name": "skill-eval",
       "description": "Measures whether a skill actually helps by running its eval cases with the skill and without it (same model, same prompt, at least 3 runs each, in an isolated home so personal skills and CLAUDE.md cannot leak in), scoring with free deterministic checks, and reporting the lift per case. Checks the bench first with a lift skill and a placebo skill. Use before adding or keeping a skill in any repo, when a skill seems not to work, or when the user asks whether a skill is worth it.",
-      "tree_sha256": "d91bf916f7717bf1d9db315265a67adecc7f2cbb0a94377dd4b2f1ba5b577ee0"
+      "tree_sha256": "ac60b4433daeeb48cfc31bf8eab781ee7c9ad3aee67db36337345283d86d16de"
     },
     {
       "name": "workflow-all",

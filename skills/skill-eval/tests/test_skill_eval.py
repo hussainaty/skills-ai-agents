@@ -91,6 +91,14 @@ class Command(unittest.TestCase):
         self.assertTrue(se.calibrate("haiku", runner))
         payloads = iter([result(1, 0), result(1, 0)])   # placebo "helping" means the bench leaks
         self.assertFalse(se.calibrate("haiku", runner))
+        payloads = iter([result(1, 0), result(0, 0, errors=3)])   # an errored placebo proves nothing
+        self.assertFalse(se.calibrate("haiku", runner))
+        empty = {"costUsd": 0, "durationSeconds": 0, "cases": []}
+        payloads = iter([result(1, 0), empty])
+        self.assertFalse(se.calibrate("haiku", runner))
+
+    def test_no_cases_is_invalid(self):
+        self.assertTrue(se.summarize({"cases": []})["overall"].startswith("invalid"))
 
     def test_rejects_folder_without_evals(self):
         with self.assertRaises(SystemExit):

@@ -73,4 +73,4 @@ Report the numbers as they came out, with cost and run count. A skill with no li
 - Calibration on 2026-12-24 with haiku, 3 runs per arm: cal-lift +1.00 (3 of 3 vs 0 of 3), cal-placebo 0.00. Cost was about $0.015 per skill.
 - Unit tests (`tests/`) use a fake runner and never call a model, so CI stays free.
 - **Windows limit:** `plugin eval` refuses any case that grants Bash or PowerShell, because it can't sandbox a shell on Windows. The refused run shows as an error, and this script marks the whole result **invalid** rather than reading a score from it. Measure shell-using skills on Linux or macOS; read-only and Write-only cases run anywhere.
-- **First real results:** two security skills scored "too easy" on read-only cases (1.00 with and without). That's useful in itself: in a small repo the model already finds checklist problems unaided.
+- **First real results:** two security skills scored "too easy" on read-only cases (1.00 with and without). A read-only case can't run a skill's scripts, so it tests only the skill's text; don't report it as the skill's lift.
