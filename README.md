@@ -1,6 +1,6 @@
 # AI, machine learning and agentic work
 
-Area 7 of 9 under [ai-agent-skills](https://github.com/hussainaty/ai-agent-skills), which installs every area together.
+Area 7 of 10 under [ai-agent-skills](https://github.com/hussainaty/ai-agent-skills), which installs every area together.
 
 ## Skills
 
