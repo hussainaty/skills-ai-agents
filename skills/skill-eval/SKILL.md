@@ -74,3 +74,13 @@ Report the numbers as they came out, with cost and run count. A skill with no li
 - Unit tests (`tests/`) use a fake runner and never call a model, so CI stays free.
 - **Windows limit:** `plugin eval` refuses any case that grants Bash or PowerShell, because it can't sandbox a shell on Windows. The refused run shows as an error, and this script marks the whole result **invalid** rather than reading a score from it. Measure shell-using skills on Linux or macOS; read-only and Write-only cases run anywhere.
 - **First real results:** two security skills scored "too easy" on read-only cases (1.00 with and without). A read-only case can't run a skill's scripts, so it tests only the skill's text; don't report it as the skill's lift.
+- **Twelve skills measured on Linux (2026-12-25, haiku, calibration passed):** three gave better answers (`sheet-metal-bend`,
+  `printability-check`, `agent-and-mcp-safety`). Nine made no difference to the result, because the model solved the case
+  without them; two of those were at least twice as fast (`backtest-leakage-guard`, `qasm-verify`), and `structural-precheck`
+  only added its safety reminder. Each skill's numbers are in its own `SKILL.md`.
+- **Read every miss before reporting a gain.** In the first round `circuit-rules` seemed to help (9 of 9 against 4 of 9); the
+  "wrong" answers were right and the check only accepted the skill's own LED voltage. Give every assumption in the prompt, accept
+  any justified answer, and test each pattern on sample right and wrong reports first.
+- **Repeat small samples:** one bad run in three turned a gain into a loss. Use `--runs 6` for anything you report.
+- **Files from a Windows checkout** can have CRLF line endings, which break `scaffold.sh` in Linux. Copy the skill into
+  the Linux home folder and strip them first (`sed -i 's/\r$//'`).
