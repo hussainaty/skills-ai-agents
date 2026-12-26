@@ -91,3 +91,7 @@ For proposed engineering work, write `graphify-out/context.json` and
 `graphify-out/CONTEXT_PLAN.md` only when the user requests planning or
 architecture context. Record the token budget, source evidence, uncertainties,
 risks, extension points, and validation signals there.
+
+## Measured
+
+Test task, 2026-12-26, with and without the skill, 6 runs each; one synthetic task, so read it as a hint, not proof. Haiku: no difference with a map (7.8 against 8 of 8) or without one (7 against 7 of 7).

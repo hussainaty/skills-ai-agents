@@ -80,3 +80,7 @@ threshold from another project or model.
 Close each user-requested change with the evidence required by Product Quality
 Loop. A successful classification, tool call, build, or graph query is not
 proof that the changed user journey works.
+
+## Measured
+
+Test task, 2026-12-26, with and without the skill, 6 runs each; one synthetic task, so read it as a hint, not proof. Haiku: no difference, 12.3 against 12.8 of 15 checks. Jev and Needle were stand-ins: only the routing and safety logic was tested.

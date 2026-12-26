@@ -5,17 +5,17 @@
     {
       "name": "agent-workflow-pipeline",
       "description": "Coordinate Graphify, public research, implementation quality checks, Jev routing, and Needle 3 local tool calls across compatible coding agents, including Coder, TrueForge, Codex, Claude Code, OpenCode, and Hermes. Use for a cross-agent software task that needs more than one of these capabilities.",
-      "tree_sha256": "397563324c8b17acf62add302fb71e2621e6b1108f905546e8fd6f8f4e7b04a0"
+      "tree_sha256": "11fe4b41d5705b47adefb9920a11b7e02c167b8a5d444895daf1a65ce4b13073"
     },
     {
       "name": "chatbot-to-agent",
       "description": "Builds a company chatbot and turns it into a safe, cheap, observable agent in nine layers - system prompt, retrieval over the company's own documents (RAG), tools through MCP, role-based access with the user's identity on every tool call, prompt-injection guardrails and PII masking, caching and a small/large model router, tracing, automated evals that gate every change, and versioned prompts. Each layer has a failure it prevents and a test that proves it. Use when the user wants an assistant, support bot or internal agent for a business, or wants an existing chatbot to take actions safely.",
-      "tree_sha256": "b30e00b18633efd4d3143a273103390a818aa1498404e625ea5f3680c8ba48a3"
+      "tree_sha256": "16383fdbeaaf073494cc273b42a1215eb68281338dee34a8e569050f4ec40f2c"
     },
     {
       "name": "remote-agent-graphify",
       "description": "Prepare and maintain Graphify repository context for coding agents running in Coder workspaces or the TrueForge harness. Use for repository exploration, architecture questions, and context refreshes; not for provisioning either platform.",
-      "tree_sha256": "ff34848dbc7b113c4df9e64f02f35daa52a30c41b63eb396fed508ca1f858d94"
+      "tree_sha256": "bdbaeec4986daaf5dbc2a2b1183d828b895c86508a9d31b1d1aff29527166816"
     },
     {
       "name": "session-supervisor",
@@ -30,7 +30,7 @@
     {
       "name": "workflow-all",
       "description": "Sends one standing instruction to every Claude Code session currently running on this machine, telling each to carry on its own current task under the user's engineering workflow (engineering-workflow skill) without restarting or dropping work. Runs only when the user types /workflow-all; an optional argument adds a note to the message. Reports which sessions received, held or refused it.",
-      "tree_sha256": "aa21e7f1e422fcfe1486c72263ffe95c56037c6a71264b2d2bedc1635926d3d0"
+      "tree_sha256": "3cb6afd372b6da990dc4fc4d66dc3cd45f1cd93eea95e786ac88b6aa4f30764e"
     }
   ]
 }

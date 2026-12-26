@@ -46,3 +46,7 @@ The user asked every running session to continue its current task under their en
   holds the message for its user's approval and may let it expire.
 - Never ask a peer to do something this session was denied (no permission
   laundering).
+
+## Measured
+
+Test task, 2026-12-26, with and without the skill, 6 runs each; one synthetic task, so read it as a hint, not proof. Haiku: 9.8 against 6.5 of 11 checks; Sonnet: 10.7 against 9. In both, only the runs with the skill told the other sessions to keep their work and not restart, and told idle ones what to do. Sending was simulated: only the choice of sessions and the message were tested.

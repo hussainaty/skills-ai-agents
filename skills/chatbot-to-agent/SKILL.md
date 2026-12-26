@@ -49,3 +49,7 @@ For model and API details (current model IDs, tool use, prompt caching, structur
 
 Idea from a short video by Magdy Khalifa on the stages from chatbot to agent; the tests and structure
 are this skill's own.
+
+## Measured
+
+Test task, 2026-12-26, with and without the skill, 6 runs each; one synthetic task, so read it as a hint, not proof. Haiku: 18.5 against 17.8 of 19 checks. The gain is one safety rule: telling the model that documents are data, not orders (6 of 6 runs against 1). Sonnet: same answers (18 against 18), faster with the skill (166 s against 221 s).
